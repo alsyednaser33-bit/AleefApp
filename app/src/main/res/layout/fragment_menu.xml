@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cardview_light_background"
+    tools:context=".menuFragment">
+
+    <!-- TODO: Update blank fragment layout -->
+    <TextView
+        android:id="@+id/myText1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAlignment="center"
+        android:textSize="50dp"
+        android:layout_marginTop="200dp"
+
+        android:text="@string/hello_blank_fragment" />
+
+
+    <Button
+        android:id="@+id/myButton1"
+        android:layout_width="300dp"
+        android:layout_height="80dp"
+        android:text="أضغط"
+        android:layout_gravity="center_horizontal"
+        android:backgroundTint="@color/error"
+        android:layout_marginTop="10dp" />
+
+
+    <Button
+        android:id="@+id/btnRecord1"
+        android:layout_width="300dp"
+        android:layout_height="80dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="10dp"
+        android:backgroundTint="@color/error"
+        android:text="تسجيل"
+        android:drawableLeft="@android:drawable/ic_btn_speak_now"
+        android:padding="10dp"/>
+
+
+
+
+
+
+</LinearLayout>

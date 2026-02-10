@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/btmenu1"
+        android:title="اعداد "
+        android:icon="@android:drawable/ic_menu_manage"
+
+        />
+
+    <item
+        android:id="@+id/btmenu2"
+        android:title="1ص "
+        android:icon="@android:drawable/ic_menu_help"
+
+        />
+    <item
+        android:id="@+id/btmenu3"
+        android:title="2ص "
+        android:icon="@android:drawable/ic_menu_help"
+
+        />
+    <item
+        android:id="@+id/btmenu4"
+        android:title="3ص "
+        android:icon="@android:drawable/ic_menu_help"
+
+        />
+    <item
+        android:id="@+id/btmenu5"
+        android:title="الرئيسية  "
+        android:icon="@android:drawable/sym_def_app_icon"
+
+        />
+
+
+
+
+
+
+
+
+</menu>
