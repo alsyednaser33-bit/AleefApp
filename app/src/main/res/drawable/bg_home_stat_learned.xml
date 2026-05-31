@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    هسه هاي خلفية عمود «متعلّمة» في بطاقة الإحصائيات على الرئيسية.
+    لون أخضر فاتح — يعني الحروف اللي المستخدم نجح فيها منيح.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/home_stat_learned_bg" />
+    <corners android:radius="12dp" />
+</shape>

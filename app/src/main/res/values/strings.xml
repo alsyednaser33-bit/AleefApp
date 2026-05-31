@@ -1,9 +1,125 @@
 <resources>
-    <string name="app_name">naser</string>
+
+    <!-- === اسم التطبيق والنصوص العامة === -->
+    <!-- هسه هاي أسماء أساسية — app_name بيظهر تحت الأيقونة على الجهاز -->
+    <string name="app_name">AleefApp</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <!-- === أزرار التسجيل الصوتي القديمة — لسه موجودة بالمشروع === -->
     <string name="btn_record">تسجيل صوت</string>
     <string name="btn_stop_record">إنهاء التسجيل</string>
     <string name="btn_listen">استماع</string>
     <string name="btn_delete">حذف التسجيل</string>
+    <string name="letter_speak_prompt">انطق الحرف الظاهر أدناه بوضوح</string>
+    <string name="letter_intro">اضغط «تسجيل صوت» — سيظهر لك حرفٌ عربيٌّ فانطقه</string>
+    <string name="btn_random_letter">حرف عشوائي</string>
+
+    <!-- === شاشة الحروف — عنوان ووصف تبويب شبكة الحروف === -->
+    <string name="letters_screen_title">تعلّم الحروف العربية</string>
+    <string name="letters_screen_subtitle">٢٨ حرفاً — اضغط على حرف للانتقال لصفحة النطق</string>
+
+    <!-- === شريط التنقل السفلي — أسماء التبويبات الثلاث === -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_letters">الحروف</string>
+    <string name="nav_profile">البروفايل</string>
+
+    <!-- === الشاشة الرئيسية — ترحيب وإحصائيات وتلميح === -->
+    <string name="home_screen_title">الرئيسية</string>
+    <string name="home_screen_subtitle">ابدأ رحلة تعلّم الحروف العربية</string>
+    <string name="home_welcome_title_guest">مرحباً بك</string>
+    <string name="home_welcome_title_user">مرحباً، %1$s</string>
+    <string name="home_welcome_subtitle_guest">تطبيق تعلّم الحروف العربية للأطفال</string>
+    <string name="home_welcome_subtitle_user">سعيدون بعودتك — لنواصل تعلّم الحروف معاً</string>
+    <string name="home_hint">انتقل إلى تبويب «الحروف» لاختيار حرف والبدء بالنطق</string>
+    <string name="home_stats_title">تقدّمك في الحروف</string>
+    <string name="home_stats_subtitle">من أصل %1$d حرفاً</string>
+    <string name="home_stats_learned">متعلّمة</string>
+    <string name="home_stats_in_progress">قيد التعلّم</string>
+    <string name="home_stats_remaining">متبقية</string>
+    <string name="home_stats_reset">تصفير كل المحاولات</string>
+    <string name="home_stats_reset_confirm_title">تصفير المحاولات؟</string>
+    <string name="home_stats_reset_confirm_message">سيتم حذف جميع محاولات الاستماع (الصحيحة والخاطئة) لكل الحروف. لا يمكن التراجع.</string>
+    <string name="home_stats_reset_confirm">تصفير</string>
+    <string name="home_stats_reset_cancel">إلغاء</string>
+    <string name="home_stats_reset_done">تم تصفير جميع المحاولات</string>
+
+    <!-- === إحصائيات الحروف — عدّاد صح وغلط على بطاقة كل حرف === -->
+    <string name="letter_stat_correct">✓ %1$d</string>
+    <string name="letter_stat_wrong">✗ %1$d</string>
+
+    <!-- === البروفايل — عنوان الشاشة ونصوص الحساب === -->
+    <string name="profile_screen_title">البروفايل</string>
+    <string name="profile_screen_subtitle">سجّل الدخول أو أنشئ حساباً وعدّل صورتك</string>
+    <string name="auth_email_hint">البريد الإلكتروني</string>
+    <string name="auth_password_hint">كلمة المرور</string>
+    <string name="auth_password_confirm_hint">إعادة كتابة كلمة المرور</string>
+    <string name="auth_password_mismatch">كلمتا المرور غير متطابقتين</string>
+    <string name="auth_name_hint">الاسم</string>
+    <string name="auth_login">تسجيل الدخول</string>
+    <string name="auth_register">إنشاء حساب</string>
+    <string name="auth_logout">تسجيل الخروج</string>
+    <string name="auth_switch_to_register">ليس لديك حساب؟ إنشاء حساب</string>
+    <string name="auth_switch_to_login">لديك حساب؟ تسجيل الدخول</string>
+    <string name="auth_fill_required">أدخل البريد وكلمة المرور</string>
+    <string name="auth_name_required">أدخل الاسم</string>
+    <string name="profile_change_photo">تغيير صورة البروفايل</string>
+    <string name="profile_from_gallery">المكتبة</string>
+    <string name="profile_from_camera">الكاميرا</string>
+    <string name="profile_camera_denied">نحتاج إذن الكاميرا</string>
+    <string name="profile_camera_error">تعذّر فتح الكاميرا</string>
+    <string name="profile_upload_error">تعذّر رفع الصورة</string>
+    <string name="profile_title">البروفايل</string>
+    <string name="profile_subtitle">سيتم إضافة معلومات المتعلّم هنا قريباً</string>
+    <string name="profile_avatar">أ</string>
+
+    <!-- === شاشة النطق — عنوان، بطاقة الاستماع، وفحص النطق === -->
+    <string name="pronunciation_screen_title">النطق</string>
+    <string name="pronunciation_screen_title_letter">حرف %1$s</string>
+    <string name="letter_selected">الحرف: %1$s</string>
+    <string name="pronunciation_card_title">النطق الصحيح</string>
+    <string name="pronunciation_card_hint">اضغط لسماع اسم الحرف «%2$s» — الشكل %1$s</string>
+    <string name="tts_error">تعذّر تشغيل النطق. تثبّت بيانات الصوت العربية في الإعدادات</string>
+    <string name="pronunciation_test_title">فحص النطق</string>
+    <string name="pronunciation_test_hint">اضغط ثم انطق الحرف بعد سماع التعليمات</string>
+    <string name="pronunciation_listening">استمع… ثم انطق الحرف</string>
+    <string name="speak_tts_instruct">انطق الحرف</string>
+    <string name="speech_transcript_block">ما سُمِع:\n%1$s\n\nالمطلوب: %2$s — %3$s\n\n%4$s</string>
+    <string name="pronunciation_verdict_ok">أحسنت</string>
+    <string name="pronunciation_verdict_bad">حاول مرة أخرى</string>
+    <string name="pronunciation_verdict_unknown">حاول مرة أخرى</string>
+    <string name="pronunciation_verdict_ok_tts">أحسنت</string>
+    <string name="pronunciation_verdict_bad_tts">حاول مرة أخرى</string>
+    <string name="speech_transcript_empty">(لا نص)</string>
+    <string name="pronunciation_result_ok">صحيح! أحسنت</string>
+    <string name="pronunciation_result_retry">حاول مرة أخرى</string>
+
+    <!-- === أخطاء التعرف على الكلام — رسائل للمستخدم إذا شي ما اشتغل === -->
+    <string name="speech_error">تعذّر التعرف على الكلام. تأكد من الإنترنت أو بيانات العربية</string>
+    <string name="speech_need_mic">نحتاج إذن الميكروفون لفحص النطق</string>
+    <string name="speech_select_letter">اختر حرفاً أولاً</string>
+    <string name="speech_err_no_match">لا تطابق (٧)</string>
+    <string name="speech_err_timeout">انتهى الوقت (٦)</string>
+    <string name="speech_err_network">شبكة (٢/١)</string>
+    <string name="speech_err_audio">صوت (٣)</string>
+    <string name="speech_err_client">عميل التعرف (٥): حدّث Google وخدمات Play؛ من الإعدادات ← لغة وإدخال ← تعرف صوتي عربي إن وُجد</string>
+    <string name="speech_err_server">خادم (٤)</string>
+    <string name="speech_err_busy">مشغول (٨)</string>
+    <string name="speech_err_permissions">ميكروفون (٩)</string>
+    <string name="speech_err_other">رمز %1$d</string>
+
+    <!-- === تسجيل الميكروفون الاختياري — وضع تسجيل بدون تعرف آني === -->
+    <string name="pronunciation_record_only_switch">تسجيل الميكروفون فقط (بدون تعرف نصّي آني)</string>
+    <string name="pronunciation_recording_explainer">فعّل أعلاه لتسجيل الصوت فقط؛ أثناء «فحص النطق» العادي لا يُسجّل حتى لا يُشغَل الميكروفون مرتين</string>
+    <string name="pronunciation_recording_ready">تسجيل آخر محاولة</string>
+    <string name="pronunciation_play_recording">تشغيل</string>
+    <string name="pronunciation_delete_recording_short">حذف</string>
+    <string name="pronunciation_recording_deleted">حُذف التسجيل</string>
+    <string name="pronunciation_recording_failed">تعذّر حفظ التسجيل (قد يكون الميكروفون مشغولاً بالتعرف على الكلام).</string>
+    <string name="playback_recognize_listening">من التشغيل…</string>
+    <string name="playback_recognize_result">من التشغيل:\n%1$s</string>
+    <string name="playback_recognize_empty">(لا نص)</string>
+    <string name="playback_recognize_busy">انتظر انتهاء فحص النطق أو التعرف على التشغيل الحالي</string>
+    <string name="tts_playback_recognize_listening">من النطق التعليمي…</string>
+    <string name="tts_playback_recognize_result">من النطق التعليمي:\n%1$s</string>
 </resources>

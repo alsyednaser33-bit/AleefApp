@@ -1,28 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- === ألوان أساسية — أسود وأبيض للنصوص والخلفيات البسيطة === -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     
-    <!-- ألوان النصوص -->
+    <!-- === ألوان النصوص — primary للعناوين، secondary للوصف === -->
+    <!-- هسه هاي الألوان اللي بتظهر على معظم الشاشات -->
     <color name="text_primary">#FF212121</color>          <!-- نص أساسي -->
     <color name="text_secondary">#FF757575</color>       <!-- نص ثانوي -->
     
-    <!-- ألوان الملابس -->
+    <!-- === ألوان قديمة من مشروع سابق — ملابس وتصنيفات، لسه بالملف === -->
     <color name="price_color">#FF2196F3</color>         <!-- لون السعر (أزرق) -->
     <color name="category_economical">#FF4CAF50</color>   <!-- اقتصادي (أخضر) -->
     <color name="category_average">#FF2196F3</color>     <!-- متوسط (أزرق) -->
     <color name="category_high">#FFFF9800</color>        <!-- مرتفع (برتقالي) -->
     <color name="category_luxury">#FFF44336</color>      <!-- فاخر (أحمر) -->
     
-    <!-- ألوان إضافية -->
+    <!-- === ألوان الحالة — نجاح، خطأ، تحذير، معلومات === -->
     <color name="success">#FF4CAF50</color>              <!-- نجاح -->
     <color name="error">#FFF44336</color>                <!-- خطأ -->
     <color name="warning">#FFFF9800</color>              <!-- تحذير -->
     <color name="info">#FF2196F3</color>                  <!-- معلومات -->
     
-    <!-- خلفية -->
+    <!-- === خلفيات عامة — background للشاشة، surface للبطاقات === -->
     <color name="background">#FFF5F5F5</color>           <!-- خلفية فاتحة -->
     <color name="surface">#FFFFFFFF</color>               <!-- سطح (البطاقات) -->
     <color name="divider">#FFEEEEEE</color>               <!-- فاصل -->
-    
+
+    <!-- === هوية التطبيق — بني للرأس وشريط الحالة === -->
+    <!-- يعني هاي الألوان بتعطي شكل AleefApp المميز -->
+    <color name="brand_brown">#FF5D4037</color>
+    <color name="brand_brown_header">#FFabac99</color>
+    <color name="status_bar_brown">#FF9a9b88</color>
+    <color name="on_brand_muted">#CC424242</color>
+
+    <color name="header_background">#FFabac99</color>
+
+    <!-- === بطاقات الحروف — افتراضي، مختار، وحدود === -->
+    <color name="letter_card_default">#FFe1e9f4</color>
+    <color name="letter_card_selected">#FF46b9e6</color>
+    <color name="letter_stroke">#FF46b9e6</color>
+
+    <!-- === ألوان نتائج النطق — أخضر نجاح، برتقالي إعادة، رمادي استماع === -->
+    <color name="result_success">#FF2E7D32</color>
+    <color name="result_retry">#FFEF6C00</color>
+    <color name="result_listening">#FF546E7A</color>
+
+    <!-- === بطاقات فحص النطق للأطفال — أخضر ووردي فاتح === -->
+    <color name="kid_card_success">#FFC8E6C9</color>
+    <color name="kid_card_error">#FFFFCDD2</color>
+
+    <!-- === بطاقات الحروف حسب الأداء — إذا المستخدم منيح أو يحتاج يحاول === -->
+    <color name="letter_card_good">#FFD4EDDA</color>
+    <color name="letter_card_bad">#FFF8D7DA</color>
+    <color name="letter_card_good_stroke">#FF43A047</color>
+    <color name="letter_card_bad_stroke">#FFE53935</color>
+    <color name="letter_stat_correct">#FF2E7D32</color>
+    <color name="letter_stat_wrong">#FFC62828</color>
+    <color name="letter_stat_neutral">#FF78909C</color>
+    <color name="letter_stat_muted">#FFB0BEC5</color>
+
+    <!-- === خلفيات إحصائيات الرئيسية — متعلّمة، قيد التعلّم، متبقية === -->
+    <color name="home_stat_learned_bg">#FFE8F5E9</color>
+    <color name="home_stat_progress_bg">#FFFFF3E0</color>
+    <color name="home_stat_remaining_bg">#FFECEFF1</color>
+    <color name="home_stat_progress_accent">#FFEF6C00</color>
 </resources>

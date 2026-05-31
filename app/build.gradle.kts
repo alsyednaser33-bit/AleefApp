@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.naser"
+    namespace = "com.aleefapp"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.naser"
+        applicationId = "com.aleefapp"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
@@ -35,6 +35,8 @@ dependencies {
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.constraintlayout)
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
+    implementation("androidx.fragment:fragment:1.8.9")
 
     // JSON handling
     implementation("com.google.code.gson:gson:2.10.1")
@@ -47,6 +49,7 @@ dependencies {
     
     // OkHttp for network requests
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("androidx.exifinterface:exifinterface:1.3.7")
     implementation(libs.activity)
 
     testImplementation(libs.junit)

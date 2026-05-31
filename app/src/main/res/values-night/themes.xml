@@ -1,6 +1,13 @@
+<!--
+    هسه هاي ثيم الوضع الليلي — إذا الجهاز على dark mode.
+    حالياً بس يرث من Material 3 DayNight، يعني ممكن نخصّص ألوان لاحقاً.
+-->
 <resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- === الثيم الأساسي لليل — نفس الأب DayNight.NoActionBar === -->
     <!-- Base application theme. -->
-    <style name="Base.Theme.naser" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Base.Theme.AleefApp" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- === تخصيص اختياري — إذا بدنا ألوان داكنة مختلفة نفك التعليق === -->
         <!-- Customize your dark theme here. -->
         <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
     </style>

@@ -1,9 +1,22 @@
+<!--
+    هسه هاي ثيم التطبيق للوضع النهاري (والأساس لـ DayNight).
+    لازم RTL عشان الواجهة العربية تظهر منيح من اليمين لليسار.
+-->
 <resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- === الثيم الأساسي — Material 3 بدون ActionBar === -->
     <!-- Base application theme. -->
-    <style name="Base.Theme.naser" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    <style name="Base.Theme.AleefApp" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- === ألوان العلامة — بني primary وأزرق للحاوية === -->
+        <item name="colorPrimary">@color/brand_brown</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/letter_card_selected</item>
+        <!-- === اتجاه RTL — عشان كل الشاشات تكون عربية === -->
+        <!-- اتجاه الواجهة RTL للتطبيق بالكامل -->
+        <item name="android:layoutDirection">rtl</item>
+        <item name="android:textDirection">rtl</item>
     </style>
 
-    <style name="Theme.naser" parent="Base.Theme.naser" />
+    <!-- === الثيم المطبّق على التطبيق — يرث من Base === -->
+    <style name="Theme.AleefApp" parent="Base.Theme.AleefApp" />
 </resources>

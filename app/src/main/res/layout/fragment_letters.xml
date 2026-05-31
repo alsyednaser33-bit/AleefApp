@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    هسه هاي تبويب الحروف — شبكة الـ 28 حرف عربي.
+    المستخدم يضغط على أي حرف عشان يروح لشاشة النطق ويتعلّمه.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/lettersRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="rtl"
+    android:background="@color/background"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <!-- === رأس الصفحة — «تعلّم الحروف العربية» مع وصف === -->
+    <include layout="@layout/include_app_header" />
+
+    <!-- === شبكة الحروف — RecyclerView بعرض item_letter_grid لكل حرف === -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerLettersGrid"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:layoutDirection="rtl"
+        android:overScrollMode="ifContentScrolls"
+        android:padding="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/headerBlock"
+        tools:listitem="@layout/item_letter_grid" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    هسه هاي خلفية شريط الإحصائيات تحت كل حرف في شبكة الحروف.
+    شكل حبة دواء (pill) شفاف — عشان يظهر عدّاد ✓ و ✗ بشكل منيح.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#33FFFFFF" />
+    <corners android:radius="10dp" />
+</shape>

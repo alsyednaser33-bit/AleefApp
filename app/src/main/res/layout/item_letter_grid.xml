@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    هسه هاي خلية واحدة من شبكة الحروف — يعني بطاقة حرف واحد في الـ RecyclerView.
+    فيها الحرف كبير وفوق إحصائيات صح/غلط تحت.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/letterGridCell"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layoutDirection="rtl"
+    android:padding="5dp">
+
+    <!-- === بطاقة الحرف — قابلة للضغط عشان تفتح شاشة النطق === -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/letterCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackgroundBorderless"
+        app:cardBackgroundColor="@color/letter_card_default"
+        app:cardCornerRadius="18dp"
+        app:cardElevation="6dp"
+        app:contentPadding="0dp"
+        app:strokeColor="@color/letter_stroke"
+        app:strokeWidth="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="10dp"
+            android:paddingBottom="8dp">
+
+            <!-- === الحرف العربي — الشكل اللي بيتعلّمه الطفل === -->
+            <TextView
+                android:id="@+id/tvLetter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:minHeight="44dp"
+                android:textColor="@color/text_primary"
+                android:textSize="30sp"
+                android:textStyle="bold"
+                tools:text="ب" />
+
+            <!-- === شريط الإحصائيات — كم مرة صح ✓ وكم مرة غلط ✗ === -->
+            <LinearLayout
+                android:id="@+id/statsRow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_letter_stats_pill"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingStart="8dp"
+                android:paddingTop="3dp"
+                android:paddingEnd="8dp"
+                android:paddingBottom="3dp">
+
+                <TextView
+                    android:id="@+id/tvCorrectCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:textColor="@color/letter_stat_neutral"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    tools:text="✓ 0" />
+
+                <!-- === فاصل رفيع بين العدّادين === -->
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="12dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@color/divider" />
+
+                <TextView
+                    android:id="@+id/tvWrongCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:textColor="@color/letter_stat_neutral"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    tools:text="✗ 0" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</FrameLayout>

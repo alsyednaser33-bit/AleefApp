@@ -1,13 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    هسه هاي ملف الـ Manifest — يعني هون لازم نعرّف شو التطبيق بيحتاج من صلاحيات وشو الشاشات اللي بتفتح.
+    إذا ما حطينا الصلاحيات صح، التطبيق ما رح يشتغل منيح مع الإنترنت أو الكاميرا أو الميكروفون.
+-->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- === صلاحيات الشبكة — عشان Appwrite والتعرف على الكلام يشتغلوا === -->
     <!-- Appwrite requires internet permission -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- === صلاحيات التخزين — عشان نحفظ صور البروفايل والملفات المؤقتة === -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+
+    <!-- === صلاحيات الكاميرا والصور — إذا المستخدم بدو يصوّر صورة بروفايل === -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" /> <!-- Camera hardware feature for Android 12+ -->
+
+    <!-- === ميزات الكاميرا — مش إلزامية يعني التطبيق يشتغل حتى إذا الجهاز ما فيه كاميرا === -->
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />
@@ -15,9 +27,11 @@
         android:name="android.hardware.camera.autofocus"
         android:required="false" />
 
+    <!-- === صلاحية الميكروفون — لازم عشان فحص نطق الحروف === -->
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
 
 
+    <!-- === إعدادات التطبيق العامة — الاسم، الأيقونة، الثيم، ودعم RTL === -->
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -26,23 +40,30 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.naser"
+        android:theme="@style/Theme.AleefApp"
         android:usesCleartextTraffic="true">
+
+        <!-- === الشاشة الرئيسية — أول شي بيفتح لما المستخدم يشغّل التطبيق === -->
         <activity
             android:name=".MainActivity"
-            android:exported="false" />
-        <activity
-            android:name=".Startactivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity> <!-- FileProvider for camera -->
+        </activity>
+
+        <!-- === شاشة النطق — بتفتح لما المستخدم يختار حرف من شبكة الحروف === -->
+        <activity
+            android:name=".PronunciationActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" /> <!-- FileProvider for camera -->
+
+        <!-- === FileProvider — عشان الكاميرا تشارك ملف الصورة مع التطبيق بشكل آمن === -->
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="com.example.naser.fileprovider"
+            android:authorities="com.aleefapp.fileprovider"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    هسه هاي قائمة التبويبات السفلية — ثلاث عناصر بس.
+    لازم الـ id يطابق اللي في MainActivity عشان التنقل يشتغل منيح.
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- === تبويب الرئيسية — إحصائيات وترحيب === -->
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@android:drawable/ic_menu_view"
+        android:title="@string/nav_home" />
+
+    <!-- === تبويب الحروف — شبكة الـ 28 حرف === -->
+    <item
+        android:id="@+id/nav_letters"
+        android:icon="@android:drawable/ic_menu_sort_by_size"
+        android:title="@string/nav_letters" />
+
+    <!-- === تبويب البروفايل — دخول وحساب وصورة === -->
+    <item
+        android:id="@+id/nav_profile"
+        android:icon="@android:drawable/ic_menu_myplaces"
+        android:title="@string/nav_profile" />
+</menu>

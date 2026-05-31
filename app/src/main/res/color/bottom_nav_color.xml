@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    هسه هاي ألوان أيقونات ونصوص شريط التنقل السفلي.
+    إذا التبويب مختار — أزرق. إذا لا — رمادي ثانوي.
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- === التبويب المختار حالياً — لون أزرق letter_card_selected === -->
+    <item android:color="@color/letter_card_selected" android:state_checked="true" />
+
+    <!-- === التبويبات الثانية — لون رمادي text_secondary === -->
+    <item android:color="@color/text_secondary" />
+</selector>

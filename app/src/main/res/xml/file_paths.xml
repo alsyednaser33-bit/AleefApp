@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    هسه هاي مسارات FileProvider — يعني وين التطبيق يحفظ ملفات الصور المؤقتة.
+    لازم هون عشان الكاميرا تشارك الصورة مع التطبيق بشكل آمن.
+-->
 <paths xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- === التخزين الداخلي المؤقت — cache-path للصور اللي الكاميرا تلتقطها === -->
     <!-- Internal storage directory for temporary files -->
     <cache-path name="temp_images" path="." />
     
+    <!-- === التخزين الخارجي المؤقت — إذا الجهاز يستخدم external cache === -->
     <!-- External cache directory -->
     <external-cache-path name="external_cache" path="." />
 </paths>

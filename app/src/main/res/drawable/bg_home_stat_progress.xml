@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    هسه هاي خلفية عمود «قيد التعلّم» في بطاقة الإحصائيات.
+    لون برتقالي/كريمي — يعني حروف بدأ فيها بس لسه ما خلّص.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/home_stat_progress_bg" />
+    <corners android:radius="12dp" />
+</shape>

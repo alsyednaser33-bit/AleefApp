@@ -1,50 +1,241 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout   xmlns:android="http://schemas.android.com/apk/res/android"
+<!--
+    هسه هاي تبويب الرئيسية — أول شي بيشوفه المستخدم لما يفتح التطبيق.
+    فيها ترحيب، إحصائيات تقدّم الحروف، وتلميح يروّح على تبويب الحروف.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/homeRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-android:layout_gravity="center_horizontal"
-    android:orientation="vertical"
-    tools:context=".HomeFragment">
+    android:layoutDirection="rtl"
+    android:background="@color/background"
+    android:clipChildren="false"
+    android:clipToPadding="false">
 
+    <!-- === رأس الصفحة المشترك — عنوان «الرئيسية» ووصف قصير === -->
+    <include layout="@layout/include_app_header" />
 
+    <!-- === محتوى قابل للتمرير — عشان البطاقات ما تتقص إذا الشاشة صغيرة === -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/headerBlock">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
-        android:id="@+id/myText"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textAlignment="center"
-        android:textSize="50dp"
-        android:layout_marginTop="200dp"
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="24dp">
 
-        android:text="@string/hello_blank_fragment" />
+            <!-- === بطاقة الترحيب — «مرحباً بك» أو «مرحباً، [الاسم]» إذا مسجّل دخول === -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/surface"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp"
+                app:contentPadding="24dp">
 
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical">
 
-    <Button
-        android:id="@+id/myButton"
-        android:layout_width="300dp"
-        android:layout_height="80dp"
-        android:text="أضغط"
-        android:layout_gravity="center_horizontal"
-        android:backgroundTint="@color/category_economical"
-        android:layout_marginTop="10dp" />
+                    <TextView
+                        android:id="@+id/tvHomeWelcomeTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/home_welcome_title_guest"
+                        android:textColor="@color/text_primary"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
 
+                    <TextView
+                        android:id="@+id/tvHomeWelcomeSubtitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center"
+                        android:lineSpacingExtra="4dp"
+                        android:text="@string/home_welcome_subtitle_guest"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="16sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-    <Button
-        android:id="@+id/btnRecord"
-        android:layout_width="300dp"
-        android:layout_height="80dp"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="10dp"
-        android:backgroundTint="@color/category_economical"
-        android:text="تسجيل"
-        android:drawableLeft="@android:drawable/ic_btn_speak_now"
-        android:padding="10dp"/>
+            <!-- === بطاقة إحصائيات التقدّم — كم حرف متعلّم، قيد التعلّم، ومتبقي === -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardHomeStats"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/surface"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp"
+                app:contentPadding="20dp">
 
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
 
+                    <TextView
+                        android:id="@+id/tvHomeStatsTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/home_stats_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
 
+                    <TextView
+                        android:id="@+id/tvHomeStatsSubtitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="14sp"
+                        tools:text="من أصل 28 حرفاً" />
 
+                    <!-- === صف الإحصائيات الثلاث — متعلّمة (أخضر)، قيد التعلّم (برتقالي)، متبقية (رمادي) === -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal"
+                        android:weightSum="3">
 
+                        <!-- === عمود «متعلّمة» — حروف نجح فيها المستخدم === -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_home_stat_learned"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="12dp">
 
-</LinearLayout>
+                            <TextView
+                                android:id="@+id/tvStatLearnedCount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/letter_stat_correct"
+                                android:textSize="28sp"
+                                android:textStyle="bold"
+                                tools:text="5" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:gravity="center"
+                                android:text="@string/home_stats_learned"
+                                android:textColor="@color/letter_stat_correct"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <!-- === عمود «قيد التعلّم» — حروف بدأ فيها بس لسه ما خلّص === -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_home_stat_progress"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="12dp">
+
+                            <TextView
+                                android:id="@+id/tvStatProgressCount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/home_stat_progress_accent"
+                                android:textSize="28sp"
+                                android:textStyle="bold"
+                                tools:text="8" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:gravity="center"
+                                android:text="@string/home_stats_in_progress"
+                                android:textColor="@color/home_stat_progress_accent"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <!-- === عمود «متبقية» — حروف ما جرّبها بعد === -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_home_stat_remaining"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="12dp">
+
+                            <TextView
+                                android:id="@+id/tvStatRemainingCount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/letter_stat_neutral"
+                                android:textSize="28sp"
+                                android:textStyle="bold"
+                                tools:text="15" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:gravity="center"
+                                android:text="@string/home_stats_remaining"
+                                android:textColor="@color/letter_stat_neutral"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- === زر تصفير المحاولات — إذا المستخدم بدو يبدأ من الصفر === -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnResetLetterStats"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="@string/home_stats_reset"
+                        android:textColor="@color/error"
+                        app:strokeColor="@color/error" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- === تلميح للمستخدم — روح على تبويب الحروف عشان تبدأ === -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:gravity="center"
+                android:text="@string/home_hint"
+                android:textColor="@color/text_secondary"
+                android:textSize="15sp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
